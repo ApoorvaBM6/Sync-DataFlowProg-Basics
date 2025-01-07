@@ -1,0 +1,116 @@
+node synch () returns (x,y:int);
+let 
+    y = x+1;  
+    x = 0 fby (1 fby 2);
+tel
+
+node simple(a,b:int) returns (o: int);
+var d:int;
+let
+    d = a-b;
+    o = if (d>=0) then d else 0;
+tel
+
+(* User defined Types *)
+
+
+type color = Red | Green | Yellow 
+
+node trafficLight(c: color) returns (go:bool)
+let 
+  switch c 
+  | Green
+    do go = true;
+  | Yellow 
+    do go = false;
+  | Red
+    do go = false;
+  end
+tel
+
+
+type pos = { x: float; y: float }
+
+node sq_dist (i1, i2:float) returns (d : float);
+var p : pos;
+let
+    p = { x = i1 ; y = i2 };
+    d = p.x *. p.x  +. p.y *. p.y
+tel
+
+
+node switch1(con, coff: bool) returns (s: bool);
+let 
+    s = if (true -> not(pre s)) then con else not coff; 
+tel 
+
+
+node switch2(orig:bool; con:bool; coff:bool) returns (ev:bool)
+let
+    ev = orig -> ((pre ev and not coff) or con);
+tel
+
+node switch3(con, coff: bool) returns (s: bool);
+let 
+    s = if (true fby not s) then con else not coff; 
+tel 
+
+node pos() returns (x:int);
+let
+    x = 1 -> 1 + pre x;
+tel
+
+node nat() returns (x:int);
+let
+    x = 0 -> pos();
+tel
+
+node equivalentCausal(c: bool; y,z:int) returns (x: int);
+let
+    x = if c then y else z;     
+tel 
+
+
+node bool2int(b: bool) returns (o: int);
+let
+   o = merge b (true -> 1 when b) (false -> 0 whenot b);
+tel
+
+
+(* Automata *)
+
+node switch4(set, rst:bool) returns (x:bool);
+let 
+    automaton
+        state On
+            do  x = true;
+            until rst then Off
+        state Off
+            do x = false;
+            until set then On
+    end
+tel
+
+node switch5(set, rst:bool) returns (last x:int; last y:int);
+let 
+   automaton
+        state Inc
+            do  x = 0 fby x+1;
+            until rst then Dec
+        state Dec
+            do y = 0 fby y-1;
+            unless set then Inc
+    end
+tel 
+
+node switch6(set, res:bool) returns (last x:int;last y:int);
+let 
+  automaton
+    state Inc
+      do  x = 0 fby x+1;
+      until res continue Dec
+    state Dec
+      do y = 0 fby y-1;
+      unless set continue Inc
+  end
+tel 

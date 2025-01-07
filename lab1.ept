@@ -1,0 +1,56 @@
+
+-- Simulation using the script in the git repo
+-- ./hept -s always lab1.ept
+
+
+-- from the manual https://gitlab.inria.fr/synchrone/heptagon/-/blob/ec26be27b91f3e601b98b8b7e15e8d56d4b9afc7/manual/heptagon-manual.pdf
+-- heptc -target c -s labXX -hepts lab1.ept
+-- gcc -Wall -I. -I$(heptc -where)/c -std=c99 -c lab1_c/lab1.c
+-- gcc -Wall -I. -I$(heptc -where)/c -std=c99 -c lab1_c/_main.c
+-- gcc -o sim _main.o lab1.o # executable creation
+-- hepts -mod Lab1 -node always -exec sim
+
+(*******************)
+(* Basic Exercises *)
+(*******************)
+
+(*
+node sq_distance (x,y:int) returns (d : int);
+*)
+
+(*
+node prod(x:int) returns (p:int);
+*)
+
+(*
+node average(x, y : int) returns (a : int);
+
+node minMax(x : int) returns (min, max : int);
+
+node minMaxAverage(x: int) returns (a: int);
+*)
+
+(*
+node risingEdge(x:bool) returns (y:bool)
+*)
+
+(*
+node rsSwitch(res, set : bool) returns (y : bool)
+tel
+*)
+
+(*
+node alt(x:  int) returns (y: int);
+*)
+
+(*
+node always(x:bool) returns (y:bool)
+*)
+
+(*************************)
+(* Exercises with Clocks *)
+(*************************)
+
+(*
+node guarded_div (x, y : float ) returns (z : float ; ok : bool)
+*)
