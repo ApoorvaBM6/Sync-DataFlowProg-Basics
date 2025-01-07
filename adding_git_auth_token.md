@@ -37,15 +37,15 @@ To do so:
 
     where
 
-    - `LOGIN` is your ISAE login (`c.garion` for instance)
+    - `LOGIN` is your ISAE login (`c.tasson` for instance)
     - `TOKEN` is the token previously copied
 
     Do not forget the `:` between the login and the token.
 9. save the file
-10. go to your `tcs1-in-labs` directory:
+10. go to your `mae501-students-2425` directory:
 
     ```bash
-    cd tcs1-in-labs
+    cd mae501-students-2425
     ```
 11. execute the following command:
 
