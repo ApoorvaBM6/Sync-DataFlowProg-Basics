@@ -11,7 +11,7 @@ To do so:
 1. go to
    https://gitlab.isae-supaero.fr/-/user_settings/personal_access_tokens
 2. click on `Add new token`
-3. give the token a name, for instance `TCS1-IN Gitlab access token`
+3. give the token a name, for instance `MAE-501 Gitlab access token`
 4. you may set an expiration date for the token or remove it (in which
    case the token will always be valid)
 5. select `api`
