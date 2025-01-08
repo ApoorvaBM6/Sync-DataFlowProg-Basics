@@ -14,9 +14,12 @@
 (* Basic Exercises *)
 (*******************)
 
-(*
+
 node sq_distance (x,y:int) returns (d : int);
-*)
+let
+    d = x*x + y*y;
+tel
+
 
 (*
 node prod(x:int) returns (p:int);
