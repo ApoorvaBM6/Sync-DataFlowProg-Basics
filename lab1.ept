@@ -21,9 +21,11 @@ let
 tel
 
 
-(*
+
 node prod(x:int) returns (p:int);
-*)
+let 
+    p = x -> x * pre p;
+tel
 
 (*
 node average(x, y : int) returns (a : int);
