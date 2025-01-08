@@ -33,12 +33,22 @@ let
     a = x -> pre a;
 tel
 
-(*
+(*Returns the stream corresponding to the instantaneous average of values of
+the input streams x and y.*)
 node average(x, y : int) returns (a : int);
+let
+    a =( x + y )/2;
+tel
 
+(*Returns a time step n the minimum and the maximum values of the first n
+values of the input stream x*)
 (*node minMax(x : int) returns (min, max : int);
+let
+    min = x -> if (min <= x) then min else x;
+    max = x -> if (max >= x) then max else x;
+tel 
 
-node minMaxAverage(x: int) returns (a: int);
+(*node minMaxAverage(x: int) returns (a: int);
 *)
 
 (*
