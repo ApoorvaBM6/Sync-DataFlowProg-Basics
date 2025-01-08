@@ -14,23 +14,29 @@
 (* Basic Exercises *)
 (*******************)
 
-
+(*Returns the distance to the origin of the point of coordinate (x, y)*)
 node sq_distance (x,y:int) returns (d : int);
 let
     d = x*x + y*y;
 tel
 
-
-
+(*Returns the product of the n first elements of the stream x*)
 node prod(x:int) returns (p:int);
 let 
     p = x -> x * pre p;
 tel
 
+(*Returns the constant stream corresponding to the value of the input stream
+x at first time step*)
+node first(x:int) returns (a:int);
+let 
+    a = x -> pre a;
+tel
+
 (*
 node average(x, y : int) returns (a : int);
 
-node minMax(x : int) returns (min, max : int);
+(*node minMax(x : int) returns (min, max : int);
 
 node minMaxAverage(x: int) returns (a: int);
 *)
