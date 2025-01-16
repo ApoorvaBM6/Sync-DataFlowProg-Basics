@@ -48,12 +48,21 @@ let
     max = x -> if (pre(max) >= x) then pre(max) else x;
 tel 
 
-(*node minMaxAverage(x: int) returns (a: int);
-*)
+(*returns the average of minimum and the maximum values of the first values
+of the input stream x*)
+node minMaxAverage(x: int) returns (a: int);
+var 
+    min:int;
+    max:int;
+let
+    min = x -> if (pre(min) <= x) then pre(min) else x;
+    max = x -> if (pre(max) >= x) then pre(max) else x;
+    a = (min + max)/2;
+tel 
 
-(*
-node risingEdge(x:bool) returns (y:bool)
-*)
+
+
+(*node risingEdge(x:bool) returns (y:bool)*)
 
 (*
 node rsSwitch(res, set : bool) returns (y : bool)
