@@ -1,0 +1,76 @@
+node risingEdge (x : bool) returns (y : bool) ;
+let
+  --%PROPERTY phi(y);
+  y = x -> (x and not pre(x));
+tel ;
+
+node phi (y : bool) returns (oK : bool) ; 
+(* Observer = Property to verify *)
+let
+  oK = true -> (not (y and pre(y)));
+tel ;
+
+
+node once_B_from_A_to_C (a, b, c: bool) returns (x: bool);
+let x = c => (never(a) or since(b,a)); tel
+
+node never (a : bool) returns (b : bool);
+let b = not a -> not a and pre(b); tel
+
+node since (x, y: bool) returns (z: bool)
+let z = if y then x else (true -> x or pre(z)); tel
+
+node abs(x:real) returns(y: real);
+var absolute: bool;
+let
+   y = if (x >= 0.0) then x else -x;
+   absolute = y >= 0.0;
+   -- %PROPERTY absolute;
+tel
+
+
+node fallingEdge( x: bool ) returns ( y: bool );
+let y = not x -> not x and pre x; tel
+
+node fallingEdge2( x: bool ) returns ( y: bool );
+let y = risingEdge(not x); tel
+
+node edgeReq(x: bool) returns(oK: bool);
+let
+  oK =  fallingEdge(x) = fallingEdge2(x);
+  --%PROPERTY oK;
+tel
+
+node counterini(ini : int) returns (o : int)
+let
+  o = ini -> (pre o + 1);
+tel
+
+node top(ini : int) returns (ok : bool)
+var o : int;
+let
+  o = counterini(ini);
+  ok = o >= 0;
+  --%PROPERTY ok;
+tel
+
+node imply_top(ini : int) returns (ok : bool)
+var o : int;
+let
+  o = counterini(ini);
+  ok = ((ini >= 0) -> true) => o >= 0;
+  --%PROPERTY ok;
+tel
+
+node always(i:bool) returns (o:bool);
+let
+  o = i -> pre o and i;
+tel
+
+node always_top(ini : int) returns (ok : bool)
+var o : int;
+let
+  o = counterini(ini);
+  ok = always((ini >= 0) -> true) => o >= 0;
+  --%PROPERTY ok;
+tel
