@@ -42,10 +42,10 @@ tel
 
 (*Returns a time step n the minimum and the maximum values of the first n
 values of the input stream x*)
-(*node minMax(x : int) returns (min, max : int);
+node minMax(x : int) returns (min, max : int);
 let
-    min = x -> if (min <= x) then min else x;
-    max = x -> if (max >= x) then max else x;
+    min = x -> if (pre(min) <= x) then pre(min) else x;
+    max = x -> if (pre(max) >= x) then pre(max) else x;
 tel 
 
 (*node minMaxAverage(x: int) returns (a: int);
