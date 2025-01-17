@@ -92,6 +92,12 @@ let
     counter = 0 -> if x then (pre(counter)+1) else 0
 tel
 
+(*Node returns a counter c that starts at 0 and keeps increasing by 1 until
+res is true, in which case, c goes back to 0*)
+node upCounter (res : bool) returns (c : int);
+let 
+    c = 0 -> if (not res) then pre(c) + 1 else 0;
+tel
 (*
 node alt(x:  int) returns (y: int);
 *)
