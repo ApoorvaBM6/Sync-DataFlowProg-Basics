@@ -62,15 +62,27 @@ tel
 
 
 (*Node returns output y as true if and only if x just changed from false to true*)
-node risingEdge(x:bool) returns (y:bool)
+node risingEdge(x:bool) returns (y:bool);
 let 
     y = false -> if(x and not pre(x)) then true else false;
 tel
 
-(*
-node rsSwitch(res, set : bool) returns (y : bool)
+(*Node returns that it returns the stream of integers whose nth value is the factorial of n *)
+node fact () returns (f : int);
+var count:int;
+let 
+    count = 1 -> (pre(count) + 1);
+    f = 1 -> pre(f) * count;
 tel
-*)
+(*Didnt receive expected results, I have updated the node as per my understanding*)
+
+(*Node returns true when set is true, false when res is true, and keeps its
+previous value otherwise*)
+node rsSwitch(res, set : bool) returns (y : bool)
+let
+    y = false -> if(set and not res) then true else (if(res and not set) then false else pre(y));
+tel
+
 
 (*
 node alt(x:  int) returns (y: int);
