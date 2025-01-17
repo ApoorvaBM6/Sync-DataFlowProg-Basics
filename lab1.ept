@@ -98,9 +98,16 @@ node upCounter (res : bool) returns (c : int);
 let 
     c = 0 -> if (not res) then pre(c) + 1 else 0;
 tel
-(*
+
+(* Node returns output y that starts at x and keeps alternating between the current value of x and
+its initial value x0*)
 node alt(x:  int) returns (y: int);
-*)
+var reverse:bool; init_x:int;
+let 
+    init_x = x -> pre(init_x);
+    reverse = false -> not pre(reverse);
+    y = x -> if (reverse) then init_x else x;
+tel
 
 (*
 node always(x:bool) returns (y:bool)
