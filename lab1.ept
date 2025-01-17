@@ -83,6 +83,14 @@ let
     y = false -> if(set and not res) then true else (if(res and not set) then false else pre(y));
 tel
 
+(*Node returns true if and only if its input x has been true at least since
+cnt instants*)
+node stable (x : bool; cnt : int) returns (y : bool)
+var counter:int;
+let 
+    y = false -> if(counter < cnt) then false else true;
+    counter = 0 -> if x then (pre(counter)+1) else 0
+tel
 
 (*
 node alt(x:  int) returns (y: int);
