@@ -89,7 +89,7 @@ node stable (x : bool; cnt : int) returns (y : bool)
 var counter:int;
 let 
     y = false -> if(counter < cnt) then false else true;
-    counter = 0 -> if x then (pre(counter)+1) else 0
+    counter = 0 -> if x then (pre(counter)+1) else 0;
 tel
 
 (*Node returns a counter c that starts at 0 and keeps increasing by 1 until
@@ -109,14 +109,22 @@ let
     y = x -> if (reverse) then init_x else x;
 tel
 
-(*
-node always(x:bool) returns (y:bool)
-*)
-
 (*************************)
 (* Exercises with Clocks *)
 (*************************)
 
+
+(*Node returns z = x/y and ok = true if and only if y ̸= 0, and z = 0 and
+ok = false otherwise*)
+node guarded_div (x,y : real) returns (z : real; ok : bool);
+let 
+    ok = if not (y = 0.0) then true else false;
+    z = if ok then x/.y else 0.0;
+tel
+
+
 (*
-node guarded_div (x, y : float ) returns (z : float ; ok : bool)
-*)
+node current
+let 
+    y = merge ck ( true -> (x when ck)) (false -> (x -> pre y) whenot ck);
+tel*)
