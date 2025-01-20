@@ -122,9 +122,9 @@ let
     z = if ok then x/.y else 0.0;
 tel
 
-
-(*
-node current
+(*Node returns upsampled version of x on the clock of ck and when ck is false,
+y is padded with previously defined value of x*)
+node current (ck : bool; x : int) returns (y : int);
 let 
     y = merge ck ( true -> (x when ck)) (false -> (x -> pre y) whenot ck);
-tel*)
+tel
