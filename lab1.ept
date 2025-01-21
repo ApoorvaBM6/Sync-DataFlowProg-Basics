@@ -126,5 +126,45 @@ tel
 y is padded with previously defined value of x*)
 node current (ck : bool; x : int) returns (y : int);
 let 
-    y = merge ck ( true -> (x when ck)) (false -> (x -> pre y) whenot ck);
+    y = merge ck (true -> (x when ck)) (false -> (x -> pre y) whenot ck);
 tel
+
+(*Node has a following interface: 
+1)set is the activation signal of the timer.
+2)second is the stream that is true one cycle every second.
+3)delay is the activation duration (in seconds), only meaningful when set is
+true.
+4)run tells whether the timer is currently running *)
+(*node timer (set, second : bool; delay : int) returns (run : bool);
+var counter : int;
+let
+    counter = delay -> if set then (pre(counter)-1) else 0;
+    if(counter >= 0)
+    then 
+    run = merge second (true -> (set when second ))(false -> ((false whenot second)));
+tel*)
+
+(***************************)
+(* Exercises with Automata *)
+(***************************)
+
+(*Node is used to simulate a digital chronometer for following interfaces : 
+1) the boolean input stream onoff transmit the push of the start/stop button
+which control the switch between Running/Idle mode of the chronometer
+2) the boolean input stream rst transmit the push of the reset button, that
+initialize the displayed time even if the chronometer is stopped
+3) the boolean input stream hs is true a synchronous cycle every 10 millisec-
+onds
+4) the integer output time displays the time on the digital screen. *)
+node chrono (onoff, rst, hs : bool) returns (last time:int=0);
+let 
+    automaton
+        state Idle
+            do time = if(rst) then 0 else last time;
+            unless (onoff and not rst) then Running
+        state Running
+            do time = last time + (if(risingEdge(hs)) then 10 else 0);
+            until (rst or not onoff) then Idle
+    end
+tel
+
