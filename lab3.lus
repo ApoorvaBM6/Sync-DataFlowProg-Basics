@@ -1,0 +1,48 @@
+
+(*Node returns true if and if its input x has been true from the beginning until then*)
+node sofar (x : bool) returns (y : bool);
+var b:bool;
+let 
+    b = x -> x and pre(b);
+    y = b;
+tel
+
+(*Prove that sofar (x and y) is equivalent to sofar (x) and sofar(y)*)
+node sofarProve(x, y : bool) returns (combined, individual : bool);
+let
+    combined = sofar(x and y);
+    individual = sofar(x) and sofar(y);
+    --%PROPERTY combined = individual;
+tel
+
+(*var counter, n:int;
+let
+    n = 0-> pre(n)+1;
+    y = false -> if(counter = n) then true else false;
+    counter = 0 -> if x then (pre(counter)+1) else 0;
+tel*)
+
+(*Node to simulate a boolean switch satisfies the specification:
+1) Pressing Set turns the switch on.
+2) Pressing Reset turns the switch off
+3) If Set and Reset are initially both unpressed, the initial position of the
+switch is determined by a third signal, Init*)
+node switch0 ( set , reset , init : bool) returns ( x : bool);
+let
+
+    x = if set then true
+        else if reset then false
+        else ( init -> pre (x));
+tel
+
+node switch_prove(set , reset , init : bool) returns ( oK1, oK2, oK3 : bool);
+var x:bool;
+let
+    x = switch0(set, reset, init);
+    oK1 = (set => x);
+    oK2 = (reset and not set => not x);
+    oK3 = (not set and not reset => ((x=init)->x=(pre(x))));
+    --%PROPERTY oK1;
+    --%PROPERTY oK2;
+    --%PROPERTY oK3;
+tel
