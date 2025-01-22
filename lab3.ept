@@ -6,6 +6,12 @@ let
     b = x -> x and pre(b);
     y = b;
 tel
+(*Prove that sofar (x and y) is equivalent to sofar (x) and sofar(y)*)
+node sofarProve(x, y : bool) returns (combined, individual : bool);
+let
+    combined = sofar(x and y);
+    individual = sofar(x) and sofar(y);
+tel
 
 (*var counter, n:int;
 let
