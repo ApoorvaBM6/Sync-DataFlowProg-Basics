@@ -1,0 +1,15 @@
+
+(*Node returns true if and if its input x has been true from the beginning until then*)
+node sofar (x : bool) returns (y : bool);
+var b:bool;
+let 
+    b = x -> x and pre(b);
+    y = b;
+tel
+
+(*var counter, n:int;
+let
+    n = 0-> pre(n)+1;
+    y = false -> if(counter = n) then true else false;
+    counter = 0 -> if x then (pre(counter)+1) else 0;
+tel*)
