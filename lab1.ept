@@ -168,3 +168,40 @@ let
     end
 tel
 
+(*Node is used to simulate a temperature controller*)
+node temp_control (temp: int; test, hs: bool) 
+    returns (last alarm: bool = false; last cooling: bool = false; last alarm_count: int = 0; last timer: int = 0);
+var 
+    threshold: int;
+    --last alarm_count: int;     
+    --last timer: int;         
+let
+    threshold = 10;
+
+    automaton
+        state Idle
+            do
+            cooling = false;
+            alarm = false;
+            until test then Testing 
+            | (temp > threshold) then Alarm
+
+        state Alarm
+            do
+            alarm = true;
+            timer = last timer + (if risingEdge(hs) then 10 else 0);
+            alarm_count = last alarm_count + (if (timer = 30) then 1 else 0);
+            until (timer = 30 and alarm_count >= 3) then Cooling
+            | (timer = 30) then Idle
+
+        state Cooling
+            do
+            cooling = true;
+            timer = (timer + (if risingEdge(hs) then 10 else 0));
+            until (timer = 30) then Idle
+
+        state Testing
+            do
+            until not test then Idle
+    end
+tel
