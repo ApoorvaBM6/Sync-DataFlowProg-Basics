@@ -1,0 +1,290 @@
+node synch () returns (x,y:int);
+let 
+    y = x+1;  
+    x = 0 fby (1 fby 2);
+tel
+
+node simple(a,b:int) returns (o: int);
+var d:int;
+let
+    d = a-b;
+    o = if (d>=0) then d else 0;
+tel
+
+
+
+type color = Red | Green | Yellow 
+
+node trafficLight(c: color) returns (go:bool)
+let 
+  switch c 
+  | Green
+    do go = true;
+  | Yellow 
+    do go = false;
+  | Red
+    do go = false;
+  end
+tel
+
+node switch1(con, coff : bool) returns (s : bool );
+let
+    s = if ( true -> not(pre s)) then con else not coff ;
+tel
+
+node switch2(orig:bool; con:bool; coff:bool) returns (ev:bool)
+let
+    ev = orig -> ((pre ev and not coff) or con);
+tel
+
+node switch3(con, coff: bool) returns (s: bool);
+let 
+    s = if (true fby not s) then con else not coff; 
+tel 
+
+node pos() returns (x:int);
+let
+    x = 1 -> 1 + pre x;
+tel
+
+node nat() returns (x:int);
+let
+    x = 0 -> pos();
+tel
+
+node equivalentCausal(c: bool; y,z:int) returns (x: int);
+let
+    x = if c then y else z;     
+tel 
+
+
+node bool2int(b: bool) returns (o: int);
+let
+   o = merge b (true -> 1 when b) (false -> 0 whenot b);
+tel
+
+(* Structured Types *)
+
+type pos = { x: float; y: float }
+
+node sq_dist (i1, i2:float) returns (d : float);
+var p : pos;
+let
+    p = { x = i1 ; y = i2 };
+    d = p.x *. p.x  +. p.y *. p.y
+tel
+
+(* Automata *)
+
+node switch4(set, res:bool) returns (last x:bool);
+let 
+    automaton
+        state On
+            do  x = true;
+            until res then Off
+        state Off
+            do x = false;
+            until set then On
+    end
+tel
+
+node switch0( ini, set, rst : bool ) 
+returns ( x : bool );
+let
+    x =      if set then true
+        else if rst then false
+        else (ini -> pre x);
+tel
+
+node switchI(ini, set, res:bool) returns (last x:bool);
+let 
+    automaton
+        state Init
+            do 
+            unless ini or set then On | not ini or res then Off
+        state On
+            do  x = true;
+            until res then Off
+        state Off
+            do x = false;
+            until set then On
+    end
+tel
+
+
+node switch5(set, res:bool) returns (last x:int=0;last y:int=0);
+let 
+   automaton
+        state Inc
+            do  x = 0 fby x+1;
+            until res then Dec
+        state Dec
+            do y = 0 fby y-1;
+            unless set then Inc
+    end
+tel 
+
+node switch6(set, res:bool) returns (last x:int;last y:int);
+let 
+  automaton
+    state Inc
+      do  x = 0 fby x+1;
+      until res continue Dec
+    state Dec
+      do y = 0 fby y-1;
+      unless set continue Inc
+  end
+tel 
+
+node risingEdge(x:bool) returns (y:bool)
+let
+  y = x -> x and not pre x
+tel
+
+node temp_control(temp:int; test, hs:bool) 
+    returns (alarm:bool;cooling:bool);
+var threshold, duration:int; 
+    mode:int; 
+    alarm_counter,time:int;
+let
+    threshold = 10;
+    duration = 30;
+    mode = 0 -> if pre mode = 0 and temp >= threshold
+                then    1 
+                else if pre mode = 1 and pre alarm_counter >=3
+                then    2
+                else if pre mode >= 1 and pre time >= duration
+                then    0
+                else    1;
+    time = 0 -> if risingEdge(alarm) or risingEdge(cooling)
+                then 0
+                else if alarm or cooling 
+                then pre time + if hs then 10 else 0
+                else 0;
+    alarm_counter = 0 -> 
+                        if risingEdge(alarm) 
+                        then pre alarm_counter + 1 
+                        else if risingEdge(mode =0)
+                        then 0
+                        else pre alarm_counter;
+    alarm = if mode = 1 then true else false;
+    cooling = if mode = 2 then true else false;
+tel
+
+
+node trafficLight2(activated: bool)
+(* AC when it is true, the TL is activated *)
+returns (color: int);
+var prePhase, phase : int;
+let 
+    prePhase = 0 -> pre phase;
+    
+    phase = if activated
+            then 1
+            else if prePhase > 0 and prePhase < 3
+                then prePhase+1
+                else 0;
+
+    color = if phase = 0 then 0 (* Red *)
+            else if  phase >= 1 and phase <= 2 then 1 (* Green *)
+            else if phase = 3 then 2 else 0; (* Orange *)
+tel
+
+node initialized() returns (o:bool);
+var o_pre:bool;
+let 
+    o_pre = pre o;
+    o = false -> not o_pre;
+tel
+
+(* 
+node from_to(x,y:bool) returns (c:bool);
+let 
+    c = if x then true 
+        else if y then false
+             else pre c;
+tel 
+*)
+
+node nat_even_odd(base_clk : bool) returns (nat2 : int);
+var x : bool; nat : int; 
+    even : int when x; 
+    odd : int when not x;
+let  
+    x = true -> not pre x;
+    nat = 0 -> 1 + pre nat;
+    even = nat when x;          (* splitting nat yields even and odd *)
+    odd = nat when not x;       (* even and odd have complementary clocks *)
+    nat2 = merge x 
+            (true -> even)
+            (false -> odd);     (* merging back even and odd *)
+tel
+
+
+node guarded_div(x,y:int) returns (z:int);
+var c:bool; x_c,y_c:int;
+let
+    c = (y = 0);
+    x_c = x whenot c;
+    y_c = y whenot c;
+    z = merge c (true -> x when c) (false-> x_c/ y_c);
+tel
+
+(* 
+node bad_guarded_div(x,y:int) returns (z:int);
+var c:bool; z_c:int;
+let
+    c = (y = 0);
+    z_c = x/y whenot c;
+    z = merge c (true -> x) (false-> z_c);
+tel *)
+
+node simple_auto() returns (z:int;);
+let
+    automaton
+    state Inc
+        do
+            z = 0 -> pre z + 1;
+        until z > 3 continue Dec
+
+    state Dec
+        do
+            z = 0 -> pre z - 1;
+        until z < -3 then Inc
+
+    end
+tel
+
+
+node set_auto(set:bool) returns (z:int;);
+let
+    automaton
+    state Inc
+        do
+            z = 0 -> pre z + 1;
+        until z > 3 continue Dec
+
+    state Dec
+        do
+            z = 0 -> pre z - 1;
+        unless set then Inc
+
+    end
+tel
+
+node last_auto(i:bool) returns (last z:int=0;);
+let
+    automaton
+    state Inc
+        do
+            z = last z + 1;
+        until z > 3 continue Dec
+
+    state Dec
+        do
+            z = last z - 1;
+        until z < -3 then Inc
+
+    end
+tel
+
